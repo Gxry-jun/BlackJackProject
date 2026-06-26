@@ -44,16 +44,34 @@ def blackjack():
     action = input("Do you want to 'hit' or 'stand'? ")
     if action.lower() == "hit":
       player_hand.append(random.choice(deck))
-      print("Your hand:", player_hand)
+      print("Your hand:", player_hand,)
       value_of_hand = sum(card_value(card) for card in player_hand)
       print("Value of your hand:", value_of_hand)
       if value_of_hand > 21:
         print("Bust! You lose.")
         return
     elif action.lower() == "stand":
-      break
+      print("You chose to stand. Dealer's turn.")
+      dealer_value = sum(card_value(card) for card in dealer_hand)
+      print("Dealer's hand:", dealer_hand, "\nValue of dealer's hand:", dealer_value)
+
+      while dealer_value < 17:
+        dealer_hand.append(random.choice(deck))
+        dealer_value = sum(card_value(card) for card in dealer_hand)
+        print("Dealer draws a card. Dealer's hand:", dealer_hand, "\nValue of dealer's hand:", dealer_value)
+
+      if dealer_value > 21:
+        print("Dealer busts! You win!")
+      elif value_of_hand > dealer_value:
+        print("You win!")
+      elif value_of_hand < dealer_value:
+        print("Dealer wins!")
+      else:
+        print("It's a tie!")
+      return
     else:
       print("Invalid action. Please choose 'hit' or 'stand'.")
+
 
 menu = input("Menu: \n1. Draw a card\n2. Exit \n3. deck of cards \n4. Play Blackjack") 
 
