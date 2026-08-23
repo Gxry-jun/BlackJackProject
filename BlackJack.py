@@ -2,6 +2,8 @@ import math
 import random
 suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
 value = [2, 3, 4, 5, 6, 7, 8, 9, 10, "Jack", "Queen", "King", "Ace"]
+
+
 class Card:
   def __init__(self, value, suits):
     self.value = value
@@ -28,6 +30,7 @@ def blackjack():
   print("Welcome to Blackjack!")
   player_hand = []
   dealer_hand = []
+  global money
 
   # Initial deal
   player_hand.append(random.choice(deck))
@@ -35,12 +38,11 @@ def blackjack():
   dealer_hand.append(random.choice(deck))
   dealer_hand.append(random.choice(deck))
 
-  print("Your hand:", player_hand)
-  print("Dealer's hand:", [dealer_hand[0], "Hidden"])
+  print("Your hand:", player_hand,"\nDealer's hand:", [dealer_hand[0], "Hidden"])
 
   value_of_hand = sum(card_value(card) for card in player_hand)
 
-  while value_of_hand < 21:
+  while value_of_hand <= 21:
     action = input("Do you want to 'hit' or 'stand'? ")
     if action.lower() == "hit":
       player_hand.append(random.choice(deck))
@@ -73,7 +75,7 @@ def blackjack():
       print("Invalid action. Please choose 'hit' or 'stand'.")
 
 
-menu = input("Menu: \n1. Draw a card\n2. Exit \n3. deck of cards \n4. Play Blackjack") 
+menu = input("Menu: \n1. Draw a card\n2. Exit \n3. deck of cards \n4. Play Blackjack\n5. Enter money to play\nChoose an option: ") 
 
 
 if menu == "1":
@@ -83,6 +85,10 @@ elif menu == "3":
   print("Deck of cards:", deck, "\n cards:",len(deck))
 elif menu == "4":
   print("play Blackjack")
+  blackjack()
+elif menu == "5":
+  money = input("Enter the amount of money you want to play with: ")
+  print(f"You have entered ${money} to play.")
   blackjack()
 else:
   print("Exiting the program.")
